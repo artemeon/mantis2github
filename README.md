@@ -123,13 +123,14 @@ This package ships an [MCP](https://modelcontextprotocol.io) server (`mantis-mcp
 Mantis ticket details to LLM-powered clients. It reuses the same `config.yaml` as the CLI, so
 running `mantis2github configure` once is enough to make both available.
 
-The server speaks the stdio transport and exposes three tools:
+The server speaks the stdio transport and exposes, among others, the following tools:
 
 | Tool                         | Description                                                                                       | Input                                                          |
 |------------------------------|---------------------------------------------------------------------------------------------------|----------------------------------------------------------------|
 | `mantis-issue-details`       | Read ticket details (incl. attachment metadata)                                                   | `{ "id": <int> }` or `{ "url": "<mantis-view-url>" }`          |
 | `mantis-issue-attachments`   | List attachment metadata (id, filename, size, content type) for a ticket                          | `{ "id": <int> }` or `{ "url": "<mantis-view-url>" }`          |
 | `mantis-attachment`          | Fetch the bytes of a single attachment. Images come back as inline image content, text as text, everything else as an embedded resource. Files over 10 MB are rejected. | `{ "issue_id": <int>, "file_id": <int> }`                      |
+| `mantis-search-issues`       | List tickets filtered by any combination of project, built-in/saved filter, status (include/exclude), assignee (incl. `"me"` / `"none"`), reporter (incl. `"me"`), priority, severity, category, text in summary/description and created/updated date ranges; sortable and limited. Project and filter are applied by Mantis, all other criteria to at most 2000 fetched issues. | e.g. `{ "project": "Core", "exclude_status": ["resolved", "closed"], "assignee": "me" }` |
 
 Textual responses are encoded as [TOON](https://github.com/helgesverre/toon) to keep the LLM context compact.
 

@@ -14,6 +14,7 @@ use Artemeon\M2G\Service\Mcp\MantisUrlResource;
 use Artemeon\M2G\Service\Mcp\McpResource;
 use Artemeon\M2G\Service\Mcp\McpTool;
 use Artemeon\M2G\Service\Mcp\MyIssuesTool;
+use Artemeon\M2G\Service\Mcp\SearchIssuesTool;
 use Artemeon\M2G\Service\Mcp\SyncToGithubTool;
 use Artemeon\M2G\Service\Mcp\UnassignedIssuesTool;
 use Mcp\Server;
@@ -56,6 +57,7 @@ class McpServer
             new IssueNotesTool($this->mantisConnector),
             new MyIssuesTool($this->mantisConnector),
             new UnassignedIssuesTool($this->mantisConnector),
+            new SearchIssuesTool($this->mantisConnector),
             new SyncToGithubTool($this->issueSyncService),
             new AttachmentTool($this->mantisConnector),
             new AssignIssueToMeTool($this->mantisConnector),
