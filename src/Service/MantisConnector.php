@@ -422,8 +422,8 @@ class MantisConnector
             handler: isset($data['handler']) ? self::mapUser($data['handler']) : null,
             reporter: isset($data['reporter']) ? self::mapUser($data['reporter']) : null,
             statusName: $data['status']['name'],
-            priority: isset($data['priority']) ? ($data['priority'][$status] ?? $data['priority']['name']) : null,
-            severity: isset($data['severity']) ? ($data['severity'][$status] ?? $data['severity']['name']) : null,
+            priority: isset($data['priority']) ? self::enumValue($data['priority'], $status) : null,
+            severity: isset($data['severity']) ? self::enumValue($data['severity'], $status) : null,
             category: $data['category']['name'] ?? null,
             createdAt: $data['created_at'] ?? null,
             updatedAt: $data['updated_at'] ?? null,
@@ -445,6 +445,14 @@ class MantisConnector
                 $mantisIssue->upstreamTicket = $field['value'];
             }
         }
+    }
+
+    /**
+     * @param MantisEnumData $data
+     */
+    private static function enumValue(array $data, string $variant): string
+    {
+        return $variant === 'label' ? ($data['label'] ?? $data['name']) : $data['name'];
     }
 
     /**
