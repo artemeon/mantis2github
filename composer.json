@@ -36,7 +36,7 @@
         "nunomaduro/termwind": "^1.5|^2.0",
         "composer-runtime-api": "^2.2.2",
         "ahinkle/packagist-latest-version": "^2.0",
-        "mcp/sdk": "^0.6.0",
+        "mcp/sdk": "^0.7.1",
         "helgesverre/toon": "^3.1"
     },
     "require-dev": {
