@@ -206,7 +206,7 @@ class MantisConnector
 
     /**
      * @return list<array{id: int, name: string, public: bool, project: ?string, owner: ?string}>|null Saved filters
-     *                                                                                                   visible to the current user; null if the request failed.
+     *                                                                                                 visible to the current user; null if the request failed.
      */
     final public function fetchFilters(): ?array
     {
