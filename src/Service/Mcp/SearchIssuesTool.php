@@ -32,7 +32,7 @@ class SearchIssuesTool implements McpTool
      */
     private const MAX_SCANNED = 2000;
 
-    private const BUILT_IN_FILTERS = ['assigned', 'reported', 'monitored', 'unassigned'];
+    public const BUILT_IN_FILTERS = ['assigned', 'reported', 'monitored', 'unassigned'];
 
     private const SORT_FIELDS = ['updated', 'created', 'id'];
 

@@ -204,6 +204,37 @@ class MantisConnector
         return $projects;
     }
 
+    /**
+     * @return list<array{id: int, name: string, public: bool, project: ?string, owner: ?string}>|null Saved filters
+     *                                                                                                   visible to the current user; null if the request failed.
+     */
+    final public function fetchFilters(): ?array
+    {
+        try {
+            $response = $this->client->get('filters');
+            /**
+             * @var array{filters: list<array{
+             *     id: int,
+             *     name: string,
+             *     public?: bool,
+             *     project?: array{id?: int, name?: string},
+             *     owner?: array{name?: string},
+             * }>} $result
+             */
+            $result = json_decode((string) $response->getBody(), true, 512, JSON_THROW_ON_ERROR);
+        } catch (Exception | GuzzleException) {
+            return null;
+        }
+
+        return array_map(static fn (array $filter): array => [
+            'id' => $filter['id'],
+            'name' => $filter['name'],
+            'public' => $filter['public'] ?? false,
+            'project' => $filter['project']['name'] ?? null,
+            'owner' => $filter['owner']['name'] ?? null,
+        ], $result['filters']);
+    }
+
     final public function fetchCurrentUser(): ?MantisUser
     {
         try {
