@@ -32,6 +32,8 @@ final class MantisIssue
         public readonly ?string $category = null,
         public readonly ?string $createdAt = null,
         public readonly ?string $updatedAt = null,
+        public readonly ?string $priorityName = null,
+        public readonly ?string $severityName = null,
     ) {
     }
 }

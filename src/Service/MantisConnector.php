@@ -19,7 +19,7 @@ use RuntimeException;
 /**
  * @phpstan-type MantisUserData array{
  *     id: int,
- *     name: string,
+ *     name?: string,
  *     real_name?: ?string,
  *     email?: ?string,
  * }
@@ -455,6 +455,8 @@ class MantisConnector
             statusName: $data['status']['name'],
             priority: isset($data['priority']) ? self::enumValue($data['priority'], $status) : null,
             severity: isset($data['severity']) ? self::enumValue($data['severity'], $status) : null,
+            priorityName: $data['priority']['name'] ?? null,
+            severityName: $data['severity']['name'] ?? null,
             category: $data['category']['name'] ?? null,
             createdAt: $data['created_at'] ?? null,
             updatedAt: $data['updated_at'] ?? null,
@@ -493,7 +495,8 @@ class MantisConnector
     {
         return new MantisUser(
             id: $data['id'],
-            name: $data['name'],
+            // Mantis omits the name of deleted users.
+            name: $data['name'] ?? '',
             realName: $data['real_name'] ?? null,
             email: $data['email'] ?? null,
             accessLevel: null,
